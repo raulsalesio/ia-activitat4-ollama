@@ -45,13 +45,13 @@
 
 1. Ordeneu A, B i C de més a menys varietat. Per què `top_k` 2 i `top_p` 0.3 redueixen el nombre d'emojis diferents?
 
-   **Resposta:** De més a menys varietat l'ordre és A (4), B (2) > i (1). Això passa perquè top_k 2 talla la llista i obliga el model a triar exclusivament entre els 2 candidats més probables, descartant la resta. D'altra banda, top_p 0.3 només deixa passar els tokens més probables fins a sumar un 30% de probabilitat acumulada; com que l'emoji 😊 ja supera sol aquest 30% de probabilitat, queda com a únic candidat possible i surt les 15 vegades.
+   **Resposta:** De més a menys varietat l'ordre és A (4), B (2) i (1). Això passa perquè top_k 2 talla la llista i obliga el model a triar exclusivament entre els 2 candidats més probables, descartant la resta. D'altra banda, top_p 0.3 només deixa passar els tokens més probables fins a sumar un 30% de probabilitat acumulada; com que l'emoji 😊 ja supera sol aquest 30% de probabilitat, queda com a únic candidat possible i surt les 15 vegades.
 
 2. Quin valor de `top_k` hauria de tenir la configuració B perquè el model es comportés com si la temperatura fos 0? Per què?
 
-   **Resposta:** 
+   **Resposta:** Hauria de tenir top_k 1. Perquè amb top_k 1 el model descarta tots els candidats menys el primer (el que té més probabilitat). Encara que la temperatura sigui alta, si només queda una opció disponible per triar, no hi ha marge per a l'aleatorietat i el model sempre respondrà el mateix, exactament igual que amb temperatura 0.
 
 3. Compareu les configuracions D i E. Quants emojis diferents surten a cada una? Quin és l'emoji més inesperat o amb menys sentit com a resposta, i a quina configuració ha aparegut? Per què `top_k` i `top_p` ajuden a evitar respostes sense sentit quan la temperatura és alta?
 
-   **Resposta:**
+   **Resposta:** A la configuració D surten 8 emojis diferents, mentre que a la E només en surten 4. L'emoji més inesperat ha aparegut a la configuració D i és el gos, ja que la resta són expressions facials o gestos habituals. Quan la temperatura és molt alta, les probabilitats s'aplanen i tokens molt poc freqüents tenen opcions de sortir; top_k i top_p tallen aquesta "cua llarga" de tokens improbables abans d'aplicar la temperatura, actuant com a filtre de seguretat perquè el model no doni respostes absurdes o fora de context.
 

@@ -22,15 +22,15 @@
 
 1. Què passa amb la resposta quan `num_predict` és 20?
 
-   **Resposta:**
+   **Resposta:** La resposta es talla abruptament a mitja frase just en arribar als 20 tokens (D'acord, intentaré explicar-te què és una xarxa neuronal de la manera), deixant la frase incompleta i sense ni tan sols arribar a donar la definició.
 
 2. Compareu el començament de la resposta amb `num_predict` 200 i sense límit. El model «sap» que té un límit o simplement es talla? Com aconseguiríeu una resposta curta però completa?
 
-   **Resposta:**
+   **Resposta:** El començament de la resposta amb num_predict 200 i sense límit (-1) és exactament idèntic (D'acord, anem a desglosar què és una xarxa neuronal, explicant-ho de manera clara i amb exemples:...). Això demostra que el model no sap quin límit de tokens té configurat. Genera text amb normalitat i simplement atura la generació en sec en arribar als 200 tokens (tallant-se just a «Són els valors que la»). Per aconseguir una resposta curta però completa cal demanar-ho al prompt (per exemple: Explica què és una xarxa neuronal en un màxim de 2 frases).
 
 3. El valor d'`eval_count` coincideix amb el nombre de paraules? Per què creieu que no?
 
-   **Resposta:**
+   **Resposta:** No coincideix, el valor d'eval_count és sempre superior al nombre de paraules. Per exemple, a la prova de num_predict 20 s'han generat 20 tokens, però només hi ha 11 paraules. Això passa perquè el model no compta paraules senceres, sinó tokens (trossos de paraules, apòstrofs, guions, accents i signes de puntuació). Com que el català té molts apòstrofs i paraules llargues, una sola paraula pot ocupar 2 o 3 tokens.
 
 4. En quin cas us interessaria limitar els tokens d'una resposta (cost, temps, interfície)?
 

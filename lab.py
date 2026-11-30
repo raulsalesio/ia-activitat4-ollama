@@ -15,6 +15,8 @@ help="Sembra per la generació.")
 help="Top K per la generació.")
     parser.add_argument("--top_p", type=float, default=None,
 help="Top P per la generació.")
+    parser.add_argument("--num_predict", type=int, default=None,
+help="Nombre de prediccions.")
 
     if len(sys.argv) == 1:
         parser.print_help()
@@ -31,11 +33,15 @@ help="Top P per la generació.")
         print(f"top_k: {args.top_k}")
     if args.top_p is not None:
         print(f"top_p: {args.top_p}")
-
+    if args.num_predict is not None:
+        print(f"num_predict: {args.num_predict}")
+    
     for i in range(args.vegades):
         r = generate(model="gemma3:4b", prompt=args.prompt, 
-options={"temperature": args.temperature, "seed": args.seed, "top_k": args.top_k, "top_p": args.top_p})
+options={"temperature": args.temperature, "seed": args.seed, "top_k": args.top_k, "top_p": args.top_p, "num_predict": args.num_predict})
         print(f"{i+1}. {r['response'].strip()}")
+        if 'eval_count' in r:
+            print(f"   Tokens generats: {r['eval_count']}")
 
 if __name__ == "__main__":
     main()
