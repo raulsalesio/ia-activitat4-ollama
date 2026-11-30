@@ -57,8 +57,8 @@ El **context** (`num_ctx`) és la «memòria de treball» del model: el nombre m
 
 | Mida del text | `num_ctx` 2048 | `num_ctx` 8192 |
 | :- | :- | :- |
-| 1000 tokens | | |
-| 6000 tokens | | |
+| 1000 tokens |1003 / Recorda el codi (PASSWORD-1234)|1003 / Recorda el codi (PASSWORD-1234)|
+| 6000 tokens |Error 400 (no es processa perquè supera el context) / No recorda el codi|5994 / Recorda el codi (PASSWORD-1234)|
 
 Un context més gran gasta més memòria RAM. Si l'ordinador va just, genereu un text de 3000 tokens i proveu `num_ctx` 2048 i 4096 en lloc de 8192. Atenció: Ollama no accepta contextos inferiors a 2048 tokens (si demaneu 512, el puja a 2048). Podeu comprovar el context real amb `ollama ps` en un altre terminal (columna `CONTEXT`).
 
@@ -68,17 +68,17 @@ Fixeu-vos que amb `num_ctx` 2048 el `prompt_eval_count` del text de 6000 tokens 
 
 1. Mireu la taula. Amb quines combinacions de mida del text i `num_ctx` recorda el codi el model i amb quines no? Quina relació hi ha entre la mida del text i `num_ctx`?
 
-   **Resposta:**
+   **Resposta:** El model recorda el codi en 3 de les 4 combinacions: amb el text de 1000 tokens tant a num_ctx 2048 com a 8192, i amb el text de 5994 tokens a num_ctx 8192. Només falla amb el text de 5994 tokens i num_ctx 2048. La relació és directa, la suma dels tokens del prompt més els tokens de resposta que es volen generar ha de ser sempre inferior o igual a num_ctx.
 
 2. Per què el model «omet» el principi del text quan aquest és més llarg que el context?
 
-   **Resposta:**
+   **Resposta:** Perque es descarten els primers tokens que van entrar. Com que el codi secret era al principi del fitxer, queda fora de la memòria de treball del model i aquest no el pot veure. La versió d'Ollama actual amb l'API generate, en lloc de truncar-lo silenciosament, llança un error 400 rebutjant el prompt.
 
 3. Quin problema pràctic us podeu trobar si feu servir un model local per resumir documents llargs?
 
-   **Resposta:**
+   **Resposta:** Si enviem un document llarg sense ampliar num_ctx o sense dividir-lo en fragments (chunking), l'aplicació fallarà amb un error de límit de context o bé, si el sistema trunca el text automàticament, el model farà un resum incomplet basat només en les últimes pàgines ometent tota la introducció i les dades inicials.
 
 4. Si amb 2048 el model ha respost una cosa inventada o ha negat que hi hagi cap codi: per què és perillós que ho digui amb seguretat, en lloc de dir que no ho sap?
 
-   **Resposta:**
+   **Resposta:** Perquè si un sistema trunca el text silenciosament en lloc de donar error, el model no sap que ha perdut informació i respon amb total convicció que no hi ha cap codi o se n'inventa un (al·lucinació).
 

@@ -4,7 +4,7 @@
 
 **Predicció (abans de començar):** si demaneu al model que respongui en JSON, la resposta es podrà llegir directament amb `json.loads`?
 
-**La vostra predicció:**
+**La vostra predicció:** No sempre es podrà llegir directament amb json.loads(), perquè els models tendeixen a afegir frases introductòries, cosa que provoca un error de sintaxi en intentar executar-lo.
 
 Aquest exercici no necessita `lab.py`: feu servir directament l'ordre `ollama run`.
 
@@ -28,13 +28,13 @@ Aquest exercici no necessita `lab.py`: feu servir directament l'ordre `ollama ru
 
 1. Per què fallaria `json.loads` amb la primera resposta (la de sense `--format`), si el contingut sembla correcte?
 
-   **Resposta:**
+   **Resposta:** Perquè json.loads exigeix una cadena que comenci directament per "{" i acabi per "}". A les tres proves sense --format, el model envolta el JSON amb marques de bloc de codi ```. Aquestes cometes invertides i la paraula json no formen part de l'estàndard JSON i fan que json.loads llanci un JSONDecodeError.
 
 2. Què fa `--format json`? Garanteix que les dades siguin correctes o només que el format sigui vàlid? (Penseu en el camp `port`.)
 
-   **Resposta:**
+   **Resposta:** L'opció força al model a generar JSON net cada vegada, eliminant automàticament les marques (```json) o qualsevol text fora de les claus. Però només asegura la validesa del format, no el tipus de dada ni la seva exactitud així que el programa que el llegeixi hauria de convertir-lo a int() en cas de que sigui necesari o validar-lo abans de fer-lo servir.
 
 3. En quin tipus d'aplicació necessitaríeu que el model respongués sempre en JSON?
 
-   **Resposta:**
+   **Resposta:** En una aplicació on haguem d'inserir o obtenir dades a traves d'una API, ja que aquestes treballen amb format json per tal de comunicar-se amb el frontend. També pot servir per classificar dades en camps ja establerts al json.
 

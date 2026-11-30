@@ -34,5 +34,8 @@
 
 4. En quin cas us interessaria limitar els tokens d'una resposta (cost, temps, interfície)?
 
-   **Resposta:**
+   **Resposta:** 
+   - En xats interactius o assistents de veu en temps real, per evitar que l'usuari hagi d'esperar massa segon mentre el model escriu paràgrafs llargs.
+   - Quan s'utilitzen APIs comercials de pagament per ús (que cobren per cada token generat) o per estalviar consum de recursos i GPU en servidors locals.
+   -  Quan la resposta s'ha de mostrar dins d'un espai reduït de la pantalla (una targeta resum, una notificació o un títol) i volem evitar que desbordi el disseny.
 
